@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_power",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "type": "sections",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section"
+                }
+              ]
+            }
+          ],
+          "header": {
+            "card": {
+              "type": "markdown",
+              "content": "PV Butler Inverter✨"
+            }
+          },
+          "badges": [
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_solar_power",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_solar_energy",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_battery_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_grid_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_battery_power",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_inverter_current",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_grid_frequency",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_inverter_temperature",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_output_load",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_inverter_report",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_pv_1_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_pv_2_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_dc_bus_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_ac_output_voltage",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_pv_1_power",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_battery_state_of_charge",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_ac_discharge_energy_today",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_battery_discharge_energy_today",
+              "show_name": true
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.pvbutler_ac_charging_energy_today",
+              "show_name": true
+            }
+          ],
+          "title": "OFF Grid Roof PV Inverter",
+          "cards": []
+        }
+      ]
+    }
+  }
+}

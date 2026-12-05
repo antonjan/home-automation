@@ -1,0 +1,619 @@
+# Grott T06NNNNSPF. Scale the raw MQTT values using the layout divisors.
+- name: "PVbutler Solar Power"
+  default_entity_id: sensor.pvbutler_solar_power
+  unique_id: pvbutler_solar_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ppv1') is number and v.get('ppv2') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ ((v.ppv1 + v.ppv2) / 10) | round(1)
+       if v is mapping and v.get('ppv1') is number and v.get('ppv2') is number else 'unknown' }}
+
+- name: "PVbutler Solar Energy"
+  default_entity_id: sensor.pvbutler_solar_energy
+  unique_id: pvbutler_solar_energy
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('epvtotal') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v.epvtotal / 10) | round(1) if v is mapping and v.get('epvtotal') is number else 'unknown' }}
+
+- name: "PVbutler PV 1 Voltage"
+  default_entity_id: sensor.pvbutler_pv_1_voltage
+  unique_id: pvbutler_pv_1_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('vpv1') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['vpv1'] / 10) | round(1) if v is mapping and v.get('vpv1') is number else 'unknown' }}
+
+- name: "PVbutler PV 2 Voltage"
+  default_entity_id: sensor.pvbutler_pv_2_voltage
+  unique_id: pvbutler_pv_2_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('vpv2') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['vpv2'] / 10) | round(1) if v is mapping and v.get('vpv2') is number else 'unknown' }}
+
+- name: "PVbutler Battery Voltage"
+  default_entity_id: sensor.pvbutler_battery_voltage
+  unique_id: pvbutler_battery_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('bat_Volt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['bat_Volt'] / 100) | round(2) if v is mapping and v.get('bat_Volt') is number else 'unknown' }}
+
+- name: "PVbutler DC Bus Voltage"
+  default_entity_id: sensor.pvbutler_dc_bus_voltage
+  unique_id: pvbutler_dc_bus_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('bus_volt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['bus_volt'] / 10) | round(1) if v is mapping and v.get('bus_volt') is number else 'unknown' }}
+
+- name: "PVbutler Grid Voltage"
+  default_entity_id: sensor.pvbutler_grid_voltage
+  unique_id: pvbutler_grid_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('grid_volt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['grid_volt'] / 10) | round(1) if v is mapping and v.get('grid_volt') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Voltage"
+  default_entity_id: sensor.pvbutler_ac_output_voltage
+  unique_id: pvbutler_ac_output_voltage
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: voltage
+  state_class: measurement
+  unit_of_measurement: "V"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('outputvolt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['outputvolt'] / 10) | round(1) if v is mapping and v.get('outputvolt') is number else 'unknown' }}
+
+- name: "PVbutler PV 1 Power"
+  default_entity_id: sensor.pvbutler_pv_1_power
+  unique_id: pvbutler_pv_1_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ppv1') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ppv1'] / 10) | round(1) if v is mapping and v.get('ppv1') is number else 'unknown' }}
+
+- name: "PVbutler PV 2 Power"
+  default_entity_id: sensor.pvbutler_pv_2_power
+  unique_id: pvbutler_pv_2_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ppv2') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ppv2'] / 10) | round(1) if v is mapping and v.get('ppv2') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Power"
+  default_entity_id: sensor.pvbutler_ac_output_power
+  unique_id: pvbutler_ac_output_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('op_watt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['op_watt'] / 10) | round(1) if v is mapping and v.get('op_watt') is number else 'unknown' }}
+
+- name: "PVbutler AC Charging Power"
+  default_entity_id: sensor.pvbutler_ac_charging_power
+  unique_id: pvbutler_ac_charging_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('acchr_watt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['acchr_watt'] / 10) | round(1) if v is mapping and v.get('acchr_watt') is number else 'unknown' }}
+
+- name: "PVbutler AC Input Power"
+  default_entity_id: sensor.pvbutler_ac_input_power
+  unique_id: pvbutler_ac_input_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('AC_InWatt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['AC_InWatt'] / 10) | round(1) if v is mapping and v.get('AC_InWatt') is number else 'unknown' }}
+
+- name: "PVbutler AC Discharge Power"
+  default_entity_id: sensor.pvbutler_ac_discharge_power
+  unique_id: pvbutler_ac_discharge_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ACDischarWatt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ACDischarWatt'] / 10) | round(1) if v is mapping and v.get('ACDischarWatt') is number else 'unknown' }}
+
+- name: "PVbutler Battery Discharge Power"
+  default_entity_id: sensor.pvbutler_battery_discharge_power
+  unique_id: pvbutler_battery_discharge_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('BatDischarWatt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['BatDischarWatt'] / 10) | round(1) if v is mapping and v.get('BatDischarWatt') is number else 'unknown' }}
+
+- name: "PVbutler Battery Power"
+  default_entity_id: sensor.pvbutler_battery_power
+  unique_id: pvbutler_battery_power
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: power
+  state_class: measurement
+  unit_of_measurement: "W"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('BatWatt') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['BatWatt'] / 10) | round(1) if v is mapping and v.get('BatWatt') is number else 'unknown' }}
+
+- name: "PVbutler PV Converter 1 Current"
+  default_entity_id: sensor.pvbutler_pv_converter_1_current
+  unique_id: pvbutler_pv_converter_1_current
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: current
+  state_class: measurement
+  unit_of_measurement: "A"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('buck1curr') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['buck1curr'] / 10) | round(1) if v is mapping and v.get('buck1curr') is number else 'unknown' }}
+
+- name: "PVbutler PV Converter 2 Current"
+  default_entity_id: sensor.pvbutler_pv_converter_2_current
+  unique_id: pvbutler_pv_converter_2_current
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: current
+  state_class: measurement
+  unit_of_measurement: "A"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('buck2curr') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['buck2curr'] / 10) | round(1) if v is mapping and v.get('buck2curr') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Current"
+  default_entity_id: sensor.pvbutler_ac_output_current
+  unique_id: pvbutler_ac_output_current
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: current
+  state_class: measurement
+  unit_of_measurement: "A"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('OP_Curr') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['OP_Curr'] / 10) | round(1) if v is mapping and v.get('OP_Curr') is number else 'unknown' }}
+
+- name: "PVbutler Inverter Current"
+  default_entity_id: sensor.pvbutler_inverter_current
+  unique_id: pvbutler_inverter_current
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: current
+  state_class: measurement
+  unit_of_measurement: "A"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('Inv_Curr') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['Inv_Curr'] / 10) | round(1) if v is mapping and v.get('Inv_Curr') is number else 'unknown' }}
+
+- name: "PVbutler AC Charging Current"
+  default_entity_id: sensor.pvbutler_ac_charging_current
+  unique_id: pvbutler_ac_charging_current
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: current
+  state_class: measurement
+  unit_of_measurement: "A"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ACCharCurr') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ACCharCurr'] / 10) | round(1) if v is mapping and v.get('ACCharCurr') is number else 'unknown' }}
+
+- name: "PVbutler Grid Frequency"
+  default_entity_id: sensor.pvbutler_grid_frequency
+  unique_id: pvbutler_grid_frequency
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: frequency
+  state_class: measurement
+  unit_of_measurement: "Hz"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('line_freq') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['line_freq'] / 100) | round(2) if v is mapping and v.get('line_freq') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Frequency"
+  default_entity_id: sensor.pvbutler_ac_output_frequency
+  unique_id: pvbutler_ac_output_frequency
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: frequency
+  state_class: measurement
+  unit_of_measurement: "Hz"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('outputfreq') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['outputfreq'] / 100) | round(2) if v is mapping and v.get('outputfreq') is number else 'unknown' }}
+
+- name: "PVbutler Inverter Temperature"
+  default_entity_id: sensor.pvbutler_inverter_temperature
+  unique_id: pvbutler_inverter_temperature
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: temperature
+  state_class: measurement
+  unit_of_measurement: "°C"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('invtemp') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['invtemp'] / 10) | round(1) if v is mapping and v.get('invtemp') is number else 'unknown' }}
+
+- name: "PVbutler DC Converter Temperature"
+  default_entity_id: sensor.pvbutler_dc_converter_temperature
+  unique_id: pvbutler_dc_converter_temperature
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: temperature
+  state_class: measurement
+  unit_of_measurement: "°C"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('dcdctemp') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['dcdctemp'] / 10) | round(1) if v is mapping and v.get('dcdctemp') is number else 'unknown' }}
+
+- name: "PVbutler PV Converter 1 Temperature"
+  default_entity_id: sensor.pvbutler_pv_converter_1_temperature
+  unique_id: pvbutler_pv_converter_1_temperature
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: temperature
+  state_class: measurement
+  unit_of_measurement: "°C"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('buck1_ntc') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['buck1_ntc'] / 10) | round(1) if v is mapping and v.get('buck1_ntc') is number else 'unknown' }}
+
+- name: "PVbutler PV Converter 2 Temperature"
+  default_entity_id: sensor.pvbutler_pv_converter_2_temperature
+  unique_id: pvbutler_pv_converter_2_temperature
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: temperature
+  state_class: measurement
+  unit_of_measurement: "°C"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('buck2_ntc') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['buck2_ntc'] / 10) | round(1) if v is mapping and v.get('buck2_ntc') is number else 'unknown' }}
+
+- name: "PVbutler Battery State of Charge"
+  default_entity_id: sensor.pvbutler_battery_state_of_charge
+  unique_id: pvbutler_battery_state_of_charge
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: battery
+  state_class: measurement
+  unit_of_measurement: "%"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('batterySoc') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['batterySoc'] / 1) | round(0) if v is mapping and v.get('batterySoc') is number else 'unknown' }}
+
+- name: "PVbutler Output Load"
+  default_entity_id: sensor.pvbutler_output_load
+  unique_id: pvbutler_output_load
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  state_class: measurement
+  unit_of_measurement: "%"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('loadpercent') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['loadpercent'] / 10) | round(1) if v is mapping and v.get('loadpercent') is number else 'unknown' }}
+
+- name: "PVbutler Solar Energy Today"
+  default_entity_id: sensor.pvbutler_solar_energy_today
+  unique_id: pvbutler_solar_energy_today
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('epvtoday') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['epvtoday'] / 10) | round(1) if v is mapping and v.get('epvtoday') is number else 'unknown' }}
+
+- name: "PVbutler AC Charging Energy Today"
+  default_entity_id: sensor.pvbutler_ac_charging_energy_today
+  unique_id: pvbutler_ac_charging_energy_today
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eacCharToday') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eacCharToday'] / 10) | round(1) if v is mapping and v.get('eacCharToday') is number else 'unknown' }}
+
+- name: "PVbutler AC Charging Energy Total"
+  default_entity_id: sensor.pvbutler_ac_charging_energy_total
+  unique_id: pvbutler_ac_charging_energy_total
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eacCharTotal') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eacCharTotal'] / 10) | round(1) if v is mapping and v.get('eacCharTotal') is number else 'unknown' }}
+
+- name: "PVbutler Battery Discharge Energy Today"
+  default_entity_id: sensor.pvbutler_battery_discharge_energy_today
+  unique_id: pvbutler_battery_discharge_energy_today
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ebatDischarToday') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ebatDischarToday'] / 10) | round(1) if v is mapping and v.get('ebatDischarToday') is number else 'unknown' }}
+
+- name: "PVbutler Battery Discharge Energy Total"
+  default_entity_id: sensor.pvbutler_battery_discharge_energy_total
+  unique_id: pvbutler_battery_discharge_energy_total
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('ebatDischarTotal') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['ebatDischarTotal'] / 10) | round(1) if v is mapping and v.get('ebatDischarTotal') is number else 'unknown' }}
+
+- name: "PVbutler AC Discharge Energy Today"
+  default_entity_id: sensor.pvbutler_ac_discharge_energy_today
+  unique_id: pvbutler_ac_discharge_energy_today
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eacDischarToday') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eacDischarToday'] / 10) | round(1) if v is mapping and v.get('eacDischarToday') is number else 'unknown' }}
+
+- name: "PVbutler AC Discharge Energy Total"
+  default_entity_id: sensor.pvbutler_ac_discharge_energy_total
+  unique_id: pvbutler_ac_discharge_energy_total
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eacDischarTotal') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eacDischarTotal'] / 10) | round(1) if v is mapping and v.get('eacDischarTotal') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Energy Today"
+  default_entity_id: sensor.pvbutler_ac_output_energy_today
+  unique_id: pvbutler_ac_output_energy_today
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eopDischrToday') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eopDischrToday'] / 10) | round(1) if v is mapping and v.get('eopDischrToday') is number else 'unknown' }}
+
+- name: "PVbutler AC Output Energy Total"
+  default_entity_id: sensor.pvbutler_ac_output_energy_total
+  unique_id: pvbutler_ac_output_energy_total
+  state_topic: home/solar/pvbutler
+  availability_topic: home/solar/pvbutler
+  device_class: energy
+  state_class: total_increasing
+  unit_of_measurement: "kWh"
+  expire_after: 900
+  availability_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ 'online' if v is mapping and v.get('eopDischrTotal') is number else 'offline' }}
+  value_template: >-
+    {% set v = value_json.get('values', {}) if value_json is mapping else {} %}
+    {{ (v['eopDischrTotal'] / 10) | round(1) if v is mapping and v.get('eopDischrTotal') is number else 'unknown' }}
+
+- name: "PVbutler Inverter Report"
+  default_entity_id: sensor.pvbutler_inverter_report
+  unique_id: pvbutler_inverter_report
+  state_topic: home/solar/pvbutler
+  expire_after: 900
+  value_template: >-
+    {{ value_json.get('time', 'unknown') if value_json is mapping else 'unknown' }}
+  json_attributes_topic: home/solar/pvbutler
+  json_attributes_template: >-
+    {{ value_json | to_json if value_json is mapping else '{}' }}

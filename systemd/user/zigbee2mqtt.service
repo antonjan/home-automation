@@ -1,0 +1,12 @@
+[Unit]
+Description=Zigbee2MQTT
+
+[Service]
+WorkingDirectory=%h/.local/share/zigbee2mqtt
+ExecStart=/usr/bin/sg dialout -c 'exec /usr/bin/node index.js'
+Restart=on-failure
+RestartSec=15
+UMask=0077
+
+[Install]
+WantedBy=default.target

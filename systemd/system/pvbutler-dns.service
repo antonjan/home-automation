@@ -1,0 +1,12 @@
+[Unit]
+Description=DNS override for the CubeWiFi datalogger
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/sbin/dnsmasq --keep-in-foreground --conf-file=/etc/dnsmasq.d/pvbutler.conf
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

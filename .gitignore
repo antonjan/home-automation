@@ -1,0 +1,14 @@
+secrets.yaml
+*.env
+*_cred.json
+.config.*
+.storage/
+*.db
+*.db-*
+*.log
+node_modules/
+.venv/
+__pycache__/
+coordinator_backup.json
+camera-snapshots/
+editor-login-password

@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "minor_version": 5,
+  "key": "energy",
+  "data": {
+    "energy_sources": [
+      {
+        "type": "grid",
+        "stat_energy_from": "sensor.utility_grid_energy_estimate",
+        "stat_energy_to": null,
+        "stat_cost": "sensor.utility_grid_energy_estimate",
+        "stat_compensation": null,
+        "entity_energy_price": null,
+        "number_energy_price": null,
+        "entity_energy_price_export": null,
+        "number_energy_price_export": null,
+        "power_config": {
+          "stat_rate": "sensor.utility_power_estimate"
+        },
+        "stat_rate": "sensor.utility_power_estimate"
+      }
+    ],
+    "device_consumption": [
+      {
+        "stat_consumption": "sensor.tasmota_energy_today_2",
+        "stat_rate": "sensor.utility_power_estimate"
+      },
+      {
+        "stat_consumption": "sensor.tasmota_energy_today_3"
+      },
+      {
+        "stat_consumption": "sensor.tasmota_energy_today_6"
+      },
+      {
+        "stat_consumption": "sensor.tasmota_energy_today_9"
+      },
+      {
+        "stat_consumption": "sensor.tasmota_energy_today_10"
+      }
+    ],
+    "device_consumption_water": [],
+    "device_consumption_gas": []
+  }
+}

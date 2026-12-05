@@ -1,0 +1,12 @@
+[Unit]
+Description=Node-RED
+
+[Service]
+WorkingDirectory=%h/.local/share/node-red
+ExecStart=/usr/bin/node node_modules/node-red/red.js --userDir %h/.node-red
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

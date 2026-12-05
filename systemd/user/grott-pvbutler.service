@@ -1,0 +1,11 @@
+[Unit]
+Description=Grott PVbutler telemetry bridge
+
+[Service]
+WorkingDirectory=%h/.local/share/grott-pvbutler
+ExecStart=%h/.local/share/grott-pvbutler/.venv/bin/python -u grott.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

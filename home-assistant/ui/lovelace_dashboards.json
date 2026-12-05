@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace_dashboards",
+  "data": {
+    "items": [
+      {
+        "id": "map",
+        "icon": "mdi:map",
+        "title": "Map",
+        "url_path": "map",
+        "show_in_sidebar": true,
+        "require_admin": false,
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_security",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "title": "Security",
+        "url_path": "dashboard-security",
+        "mode": "storage"
+      },
+      {
+        "id": "dashboard_power",
+        "require_admin": false,
+        "show_in_sidebar": true,
+        "icon": "mdi:power-plug-battery",
+        "title": "Power",
+        "url_path": "dashboard-power",
+        "mode": "storage"
+      }
+    ]
+  }
+}

@@ -1,0 +1,3698 @@
+[
+  {
+    "id": "fde0a4db138ad787",
+    "type": "tab",
+    "label": "Play goole home",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "eb629b56a5f411a7",
+    "type": "tab",
+    "label": "Camera Person Detection",
+    "disabled": false,
+    "info": "Recovered single-camera flow. Configure CAMERA_RTSP_URL, TensorFlow COCO model, and MQTT before enabling."
+  },
+  {
+    "id": "57f1f55cc74c6937",
+    "type": "tab",
+    "label": "ONVIF Camera Test",
+    "disabled": false,
+    "info": "Read-only manual ONVIF tests. Configure camera credentials on the shared device, then select a profile on the URI nodes."
+  },
+  {
+    "id": "d3c2f4f7a36653ad",
+    "type": "tab",
+    "label": "Tapo TC43 ONVIF Test",
+    "disabled": false,
+    "info": "Manual Tapo ONVIF tests. Enter the Tapo Camera Account locally, then select a profile."
+  },
+  {
+    "id": "98bd4f78c492444f",
+    "type": "tab",
+    "label": "Ranger 2 ONVIF Test (.201)",
+    "disabled": false,
+    "info": "Manual test for the second Ranger candidate. Enter its own camera credentials."
+  },
+  {
+    "id": "166d5363.db720d",
+    "type": "mqtt-broker",
+    "name": "",
+    "broker": "iot.giga.co.za",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "ce6bd36a95933308",
+    "type": "mqtt-broker",
+    "name": " on iot.giga.co.za",
+    "broker": " iot.giga.co.za",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "compatmode": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "true",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "6ee488d6bf091f88",
+    "type": "telegram bot",
+    "botname": "Alert",
+    "usernames": "",
+    "chatids": "",
+    "baseapiurl": "",
+    "testenvironment": false,
+    "updatemode": "polling",
+    "pollinterval": "300",
+    "usesocks": false,
+    "sockshost": "",
+    "socksport": "6667",
+    "socksusername": "REPLACE_ME",
+    "sockspassword": "",
+    "bothost": "",
+    "botpath": "",
+    "localbothost": "",
+    "localbotport": "8443",
+    "publicbotport": "8443",
+    "privatekey": "",
+    "certificate": "",
+    "useselfsignedcertificate": false,
+    "sslterminated": false,
+    "verboselogging": false
+  },
+  {
+    "id": "4bc66974cc35da21",
+    "type": "mqtt-broker",
+    "name": "Zigbee occupancy MQTT",
+    "broker": "Iot.giga.co.za",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "compatmode": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "true",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "6d7920e30b9d9242",
+    "type": "onvif-config",
+    "xaddress": "192.168.10.132",
+    "port": 80,
+    "secure": false
+  },
+  {
+    "id": "654355060f6b5a8a",
+    "type": "onvif-config",
+    "xaddress": "192.168.10.236",
+    "port": 2020,
+    "secure": false
+  },
+  {
+    "id": "8e25b12199896f09",
+    "type": "onvif-config",
+    "xaddress": "192.168.10.201",
+    "port": 80,
+    "secure": false
+  },
+  {
+    "id": "ef3ced477ca3ce08",
+    "type": "inject",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 180,
+    "y": 80,
+    "wires": [
+      [
+        "055ce9d5737a9c7a"
+      ]
+    ]
+  },
+  {
+    "id": "a5f477e9209f9001",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 930,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "37906582de3b861e",
+    "type": "inject",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "test 123",
+    "payloadType": "str",
+    "x": 170,
+    "y": 140,
+    "wires": [
+      [
+        "12898920d15939b6",
+        "99bd7a0040bfcae6",
+        "055ce9d5737a9c7a"
+      ]
+    ]
+  },
+  {
+    "id": "32bbebbd8a6c0f65",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nvar message = msg.payload.content;\n\nmsg.payload = message;\nreturn msg;\n\n\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 340,
+    "wires": [
+      [
+        "99bd7a0040bfcae6",
+        "055ce9d5737a9c7a",
+        "12898920d15939b6"
+      ]
+    ]
+  },
+  {
+    "id": "99bd7a0040bfcae6",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 930,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "296a88161f3d3fb2",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 410,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "40f1ece7e020d53d",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 930,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "c0a7af4ad169554e",
+    "type": "html",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "property": "payload",
+    "outproperty": "payload",
+    "tag": "",
+    "ret": "html",
+    "as": "single",
+    "x": 330,
+    "y": 200,
+    "wires": [
+      [
+        "40f1ece7e020d53d"
+      ]
+    ]
+  },
+  {
+    "id": "0f9b25bc00df13f5",
+    "type": "split",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": false,
+    "addname": "",
+    "x": 130,
+    "y": 320,
+    "wires": [
+      [
+        "30f91da1bf7128ef",
+        "d44f4494f9b44cff",
+        "12898920d15939b6"
+      ]
+    ]
+  },
+  {
+    "id": "30f91da1bf7128ef",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 370,
+    "y": 320,
+    "wires": []
+  },
+  {
+    "id": "d44f4494f9b44cff",
+    "type": "split",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "splt": "\\n",
+    "spltType": "str",
+    "arraySplt": 1,
+    "arraySpltType": "len",
+    "stream": true,
+    "addname": "",
+    "x": 130,
+    "y": 380,
+    "wires": [
+      [
+        "886ec57cd0ba17bd"
+      ]
+    ]
+  },
+  {
+    "id": "886ec57cd0ba17bd",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 370,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "1f87dade7c81a6d3",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nvar message = msg.payload.content;\n\nmsg.payload = message;\nreturn msg;\n\n\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 440,
+    "y": 440,
+    "wires": [
+      [
+        "f6e8da47fc867013",
+        "e01cc5d1186a1683"
+      ]
+    ]
+  },
+  {
+    "id": "e01cc5d1186a1683",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 700,
+    "y": 500,
+    "wires": []
+  },
+  {
+    "id": "9a925e82f4c653de",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nvar URL = msg.payload.content;\nmsg.contentType = \"audio/mp3\"\nmsg.payload.url = URL;\n\nreturn msg;\n\n\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 600,
+    "wires": [
+      [
+        "45ad14e730ce2c3b"
+      ]
+    ]
+  },
+  {
+    "id": "17d39ee9c479e20e",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nvar URL = msg.payload.content;\nmsg.contentType = \"audio/x-mpegurl\"\nmsg.payload.url = URL;\n\nreturn msg;\n\n\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 660,
+    "wires": [
+      [
+        "3e71847ddf821e3d"
+      ]
+    ]
+  },
+  {
+    "id": "dfaeda79b1413bf0",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nvar URL = msg.payload.content;\nmsg.contentType = \"audio/x-mpegurl\"\nmsg.payload.url = URL;\n\nreturn msg;\n\n\n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 420,
+    "y": 740,
+    "wires": [
+      [
+        "abc05d6db4fceea3"
+      ]
+    ]
+  },
+  {
+    "id": "719c9327da743832",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 850,
+    "y": 1180,
+    "wires": []
+  },
+  {
+    "id": "2553a55028fee1a0",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 110,
+    "y": 920,
+    "wires": [
+      [
+        "47c0609b686b3e32",
+        "7db130a6f190c48f"
+      ]
+    ]
+  },
+  {
+    "id": "47c0609b686b3e32",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'message',  content: message};\n    \n\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 280,
+    "y": 920,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "53dac0e6d661ab40",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\n\nmsg.payload = {};\nmsg.payload.content = \"Here is the commands you can use.\\n /hello = test command. \\n /register = Getting your chatid for registration.\\n /talk = Send ENG Voice command.\\n /praat = Send Afr Voice command.\\n /play = Play mp3 song of url\\n /setvolume = Set Voice Volume\\n /playlist = paly mp3 playlist from url\\n /loadshedding = get details if there is loadshedding\\n /camera = AI camera streem\\n /alaremon = Enable Alarm\\n /alaremoff = Disable Alarm\\n /startgenerator = start the generator\\n /stopgenerator = stop the generator\\n /generatorstatus = generator status\\n /help = Will send you this help message\\n\" ;\nmsg.payload.chatId = Id;\nmsg.payload.type = \"message\";\nreturn msg; \n",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1420,
+    "wires": [
+      [
+        "5a73ead54e802010",
+        "c78087f109681bff"
+      ]
+    ]
+  },
+  {
+    "id": "a16ff6b614c9df1b",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\nmsg.payload.content = \"Your ID is \" + Id;\nmsg.payload.type = 'message';\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1500,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "04bfb092423ac19c",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\n\nmsg.payload = {}\nmsg.payload.chatId = Id;\nmsg.payload.type = \"message\";\nmsg.payload.content = \"Hello from Gigatech\\n\" + \"Send /register to receive your chatId.\"\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1560,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "67286ad87307904f",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\n\nmsg.payload = \"loadshedding\";\n\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 1660,
+    "wires": [
+      [
+        "bca38f77650662f0",
+        "155f452124edc066"
+      ]
+    ]
+  },
+  {
+    "id": "bca38f77650662f0",
+    "type": "mqtt out",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "loadshedding/getdata",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "ce6bd36a95933308",
+    "x": 600,
+    "y": 1520,
+    "wires": []
+  },
+  {
+    "id": "155f452124edc066",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 570,
+    "y": 1580,
+    "wires": []
+  },
+  {
+    "id": "1df7761f160a27cc",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\n\nmsg.payload = {}\nmsg.payload.chatId = Id;\nmsg.payload.type = \"message\";\nmsg.payload.content = \"If there is Loadshedding I will send you a message\";\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 1480,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "7db130a6f190c48f",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 430,
+    "y": 900,
+    "wires": []
+  },
+  {
+    "id": "2e2ee22df56c7c4f",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var Id = msg.payload.chatId;\n\nmsg.payload = {}\nmsg.payload.chatId = Id;\nmsg.payload.type = \"message\";\nmsg.payload.content = \"Camera foto\\n\" + \"foto here\"\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1740,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "cd32fe1bb91e79c6",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera1/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1000,
+    "wires": [
+      [
+        "348156d1b28ef4c4"
+      ]
+    ]
+  },
+  {
+    "id": "348156d1b28ef4c4",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/145.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1000,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "bc461ad4a6f1036b",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera2/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 960,
+    "wires": [
+      [
+        "5f5f5095f2283d45"
+      ]
+    ]
+  },
+  {
+    "id": "5f5f5095f2283d45",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/10.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 960,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "9528715a40f93946",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera3/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1060,
+    "wires": [
+      [
+        "8d4738ea30dfb8a7"
+      ]
+    ]
+  },
+  {
+    "id": "8d4738ea30dfb8a7",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/155.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1060,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "d1da7366b9bf2a9b",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera4/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1100,
+    "wires": [
+      [
+        "29ca09e14468e09a"
+      ]
+    ]
+  },
+  {
+    "id": "29ca09e14468e09a",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/137.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1100,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "bd5ab4419737bdba",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera5/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1140,
+    "wires": [
+      [
+        "26b387a6d5ce1f5b"
+      ]
+    ]
+  },
+  {
+    "id": "26b387a6d5ce1f5b",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/12_1.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1140,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "3c21201f30917282",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera6/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1180,
+    "wires": [
+      [
+        "0d1681e57d9416f8"
+      ]
+    ]
+  },
+  {
+    "id": "0d1681e57d9416f8",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/12_2.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1180,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "b27e1ac79e172f4e",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/camera7/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 140,
+    "y": 1220,
+    "wires": [
+      [
+        "a06a80a3fc3c63c1"
+      ]
+    ]
+  },
+  {
+    "id": "a06a80a3fc3c63c1",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'photo',  content: \"/home/pi/12_3.jpg\"};\n    \n\nreturn msg;\n\n\n\n\n    \n",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1220,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "c78087f109681bff",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 330,
+    "y": 1460,
+    "wires": []
+  },
+  {
+    "id": "85949bbfd2b6231f",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/doorbell",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 1280,
+    "wires": [
+      [
+        "68202159b13caf12"
+      ]
+    ]
+  },
+  {
+    "id": "68202159b13caf12",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'message',  content: message};\n    \n\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1280,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "8a805dfdaf34fdc8",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "topic": "alert/alarm/#",
+    "qos": "0",
+    "datatype": "auto",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 130,
+    "y": 1340,
+    "wires": [
+      [
+        "9544b5f371edf302"
+      ]
+    ]
+  },
+  {
+    "id": "9544b5f371edf302",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "function 5",
+    "func": "var message = msg.payload;\nvar Id = msg.payload.chatId;\n\nmsg.payload = {chatId: ['528899090'], type: 'message',  content: message};\n    \n\nreturn msg;\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 300,
+    "y": 1340,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "57f65703574b094f",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "const chatId = 528899090;\nif (Number(msg.payload?.chatId) !== chatId) return null;\nreturn [\n    {payload: \"Alarm on\"},\n    {payload: {chatId, type: \"message\", content: \"Occupancy alarm armed.\"}},\n];",
+    "outputs": 2,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 800,
+    "wires": [
+      [
+        "cfc2a6ac97e97010",
+        "d56d423fecf146c3"
+      ],
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "83cb66c047b23f6c",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "func": "const chatId = 528899090;\nif (Number(msg.payload?.chatId) !== chatId) return null;\nreturn [\n    {payload: \"Alarm off\"},\n    {payload: {chatId, type: \"message\", content: \"Occupancy alarm disarmed.\"}},\n];",
+    "outputs": 2,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 860,
+    "wires": [
+      [
+        "215c9970b3afb962",
+        "5f0c8117c7584bfb"
+      ],
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "6401a1657588a50f",
+    "type": "inject",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 260,
+    "y": 840,
+    "wires": [
+      [
+        "83cb66c047b23f6c"
+      ]
+    ]
+  },
+  {
+    "id": "5aa6ac49e07f18ac",
+    "type": "inject",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 260,
+    "y": 780,
+    "wires": [
+      [
+        "57f65703574b094f"
+      ]
+    ]
+  },
+  {
+    "id": "1074872cc2a15907",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "debug 9",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 640,
+    "y": 1000,
+    "wires": []
+  },
+  {
+    "id": "cfc2a6ac97e97010",
+    "type": "change",
+    "z": "fde0a4db138ad787",
+    "name": "Alarm_status",
+    "rules": [
+      {
+        "t": "set",
+        "p": "Alarm_status",
+        "pt": "global",
+        "to": "true",
+        "tot": "bool"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 550,
+    "y": 780,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "215c9970b3afb962",
+    "type": "change",
+    "z": "fde0a4db138ad787",
+    "name": "Alarm_status",
+    "rules": [
+      {
+        "t": "set",
+        "p": "Alarm_status",
+        "pt": "global",
+        "to": "false",
+        "tot": "bool"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 670,
+    "y": 940,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "cafd166aa0a51062",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "read alarm status",
+    "func": "var Alarm_status = global.get(\"Alarm_status\");\nmsg.payload = Alarm_status;\nreturn msg;",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 710,
+    "y": 1080,
+    "wires": [
+      [
+        "eed284fd17341750"
+      ]
+    ]
+  },
+  {
+    "id": "7b017454c0e10307",
+    "type": "inject",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 600,
+    "y": 1040,
+    "wires": [
+      [
+        "cafd166aa0a51062"
+      ]
+    ]
+  },
+  {
+    "id": "eed284fd17341750",
+    "type": "debug",
+    "z": "fde0a4db138ad787",
+    "name": "debug 10",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "false",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 740,
+    "y": 1140,
+    "wires": []
+  },
+  {
+    "id": "33cf299e85421a60",
+    "type": "telegram receiver",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "message",
+    "bot": "6ee488d6bf091f88",
+    "saveDataDir": "",
+    "filterCommands": false,
+    "inputs": 0,
+    "x": 120,
+    "y": 700,
+    "wires": [
+      [
+        "296a88161f3d3fb2",
+        "32bbebbd8a6c0f65"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "c13d23f6a21afae6",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/praat",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 110,
+    "y": 440,
+    "wires": [
+      [
+        "296a88161f3d3fb2",
+        "1f87dade7c81a6d3"
+      ],
+      [
+        "296a88161f3d3fb2"
+      ]
+    ]
+  },
+  {
+    "id": "f1d4c30237782d22",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/talk",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 110,
+    "y": 500,
+    "wires": [
+      [
+        "32bbebbd8a6c0f65"
+      ],
+      [
+        "296a88161f3d3fb2"
+      ]
+    ]
+  },
+  {
+    "id": "00332f974525ced5",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/play",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 110,
+    "y": 580,
+    "wires": [
+      [
+        "9a925e82f4c653de"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "1872d57824c3a5ac",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/playlist",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 108,
+    "y": 637,
+    "wires": [
+      [
+        "17d39ee9c479e20e"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "92742d9be1ab6c91",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/setvolume",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 120,
+    "y": 760,
+    "wires": [
+      [
+        "dfaeda79b1413bf0",
+        "1074872cc2a15907"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "f68ff13845fda863",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/help",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 130,
+    "y": 1420,
+    "wires": [
+      [
+        "53dac0e6d661ab40"
+      ],
+      [
+        "c78087f109681bff"
+      ]
+    ]
+  },
+  {
+    "id": "a48732ae43fb54c1",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/register",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 140,
+    "y": 1500,
+    "wires": [
+      [
+        "a16ff6b614c9df1b"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "6b1c8d6c3672c083",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/hello",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 130,
+    "y": 1580,
+    "wires": [
+      [
+        "04bfb092423ac19c"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "63359860eee7dea6",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/loadshedding",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 150,
+    "y": 1640,
+    "wires": [
+      [
+        "67286ad87307904f",
+        "1df7761f160a27cc"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "162cf842ecf7b006",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/camera",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 140,
+    "y": 1740,
+    "wires": [
+      [
+        "2e2ee22df56c7c4f"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "1869b3aced042802",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/alaremon",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 120,
+    "y": 820,
+    "wires": [
+      [
+        "57f65703574b094f",
+        "1074872cc2a15907"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "3544bde5ce672ab2",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "command": "/alaremoff",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 120,
+    "y": 880,
+    "wires": [
+      [
+        "83cb66c047b23f6c",
+        "1074872cc2a15907"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "5a73ead54e802010",
+    "type": "telegram sender",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "bot": "6ee488d6bf091f88",
+    "haserroroutput": false,
+    "outputs": 1,
+    "x": 670,
+    "y": 1180,
+    "wires": [
+      [
+        "719c9327da743832"
+      ]
+    ]
+  },
+  {
+    "id": "055ce9d5737a9c7a",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "d": true,
+    "name": "",
+    "url": "http://zr6aic.giga.co.za/mp3/Alien+Spaceship+Atmosphere.mp3",
+    "contentType": "audio/mp3",
+    "message": "",
+    "language": "en",
+    "ip": "192.168.10.130",
+    "port": "8009",
+    "volume": "76",
+    "x": 640,
+    "y": 80,
+    "wires": [
+      [
+        "a5f477e9209f9001"
+      ]
+    ]
+  },
+  {
+    "id": "12898920d15939b6",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "en",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 640,
+    "y": 160,
+    "wires": [
+      [
+        "a5f477e9209f9001"
+      ]
+    ]
+  },
+  {
+    "id": "f6e8da47fc867013",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 720,
+    "y": 440,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "45ad14e730ce2c3b",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 720,
+    "y": 600,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3e71847ddf821e3d",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 700,
+    "y": 660,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "abc05d6db4fceea3",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 700,
+    "y": 740,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "d56d423fecf146c3",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 700,
+    "y": 820,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "5f0c8117c7584bfb",
+    "type": "cast-to-client",
+    "z": "fde0a4db138ad787",
+    "name": "",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "af-ZA",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 700,
+    "y": 880,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "aaf3e65e42db3d4f",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "Occupancy alarm armed",
+    "command": "/alarmon",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 155,
+    "y": 1910,
+    "wires": [
+      [
+        "57f65703574b094f"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "b8804cd8c0c555ec",
+    "type": "telegram command",
+    "z": "fde0a4db138ad787",
+    "name": "Occupancy alarm disarmed",
+    "command": "/alarmoff",
+    "description": "",
+    "registercommand": false,
+    "language": "",
+    "scope": "default",
+    "bot": "6ee488d6bf091f88",
+    "strict": false,
+    "hasresponse": true,
+    "useregex": false,
+    "removeregexcommand": false,
+    "outputs": 2,
+    "x": 155,
+    "y": 1960,
+    "wires": [
+      [
+        "83cb66c047b23f6c"
+      ],
+      []
+    ]
+  },
+  {
+    "id": "4f1bb2d7b6b075d4",
+    "type": "function",
+    "z": "fde0a4db138ad787",
+    "name": "Alert on occupancy while armed",
+    "func": "const labels = {\"zigbee2mqtt/0x0ceff6fffe6a76d2\": \"Living Room\", \"zigbee2mqtt/0x842712fffefff390\": \"Kitchen\"};\nconst label = labels[msg.topic];\nconst occupied = msg.payload?.occupancy;\nif (!label || typeof occupied !== \"boolean\" || msg.retain) return null;\nconst previous = context.get(msg.topic) === true;\ncontext.set(msg.topic, occupied);\nif (global.get(\"Alarm_status\") !== true || !occupied || previous) return null;\nreturn [\n    {payload: {chatId: 528899090, type: \"message\", content: `Occupancy alarm: presence detected by ${label}.`}},\n    {payload: `Security alert. Presence detected in the ${label}.`},\n];\n",
+    "outputs": 2,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 460,
+    "y": 2030,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ],
+      [
+        "e8c586eac415ebfa"
+      ]
+    ]
+  },
+  {
+    "id": "b63d1f85759f6179",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "Living Room",
+    "topic": "zigbee2mqtt/0x0ceff6fffe6a76d2",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "4bc66974cc35da21",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "inputs": 0,
+    "x": 165,
+    "y": 2020,
+    "wires": [
+      [
+        "4f1bb2d7b6b075d4"
+      ]
+    ]
+  },
+  {
+    "id": "6dabeac9d018bdd3",
+    "type": "mqtt in",
+    "z": "fde0a4db138ad787",
+    "name": "Kitchen",
+    "topic": "zigbee2mqtt/0x842712fffefff390",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "4bc66974cc35da21",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "inputs": 0,
+    "x": 165,
+    "y": 2070,
+    "wires": [
+      [
+        "4f1bb2d7b6b075d4"
+      ]
+    ]
+  },
+  {
+    "id": "a8c1bffbfe826478",
+    "type": "link in",
+    "z": "fde0a4db138ad787",
+    "name": "Ranger camera photo to Telegram",
+    "links": [
+      "3cc047532bd9e029"
+    ],
+    "x": 140,
+    "y": 2110,
+    "wires": [
+      [
+        "5a73ead54e802010"
+      ]
+    ]
+  },
+  {
+    "id": "53d42baa2130e961",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Start stream",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "topic",
+        "vt": "str"
+      }
+    ],
+    "repeat": "7",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 200,
+    "wires": [
+      [
+        "49fcb60ae7dcf7f2"
+      ]
+    ]
+  },
+  {
+    "id": "a95e2b3a02bd114f",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Pause all streams",
+    "props": [
+      {
+        "p": "payload",
+        "v": "SIGSTOP",
+        "vt": "str"
+      },
+      {
+        "p": "topic",
+        "v": "",
+        "vt": "string"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "SIGSTOP",
+    "payloadType": "str",
+    "x": 150,
+    "y": 240,
+    "wires": [
+      [
+        "c9b51df43119896a"
+      ]
+    ]
+  },
+  {
+    "id": "ccc588ba4c55a9ad",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Resume all streams",
+    "props": [
+      {
+        "p": "payload",
+        "v": "SIGCONT",
+        "vt": "str"
+      },
+      {
+        "p": "topic",
+        "v": "",
+        "vt": "string"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "SIGCONT",
+    "payloadType": "str",
+    "x": 150,
+    "y": 280,
+    "wires": [
+      [
+        "c9b51df43119896a"
+      ]
+    ]
+  },
+  {
+    "id": "c9b51df43119896a",
+    "type": "change",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "rules": [
+      {
+        "t": "set",
+        "p": "kill",
+        "pt": "msg",
+        "to": "payload",
+        "tot": "msg"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 390,
+    "y": 300,
+    "wires": [
+      [
+        "49fcb60ae7dcf7f2"
+      ]
+    ]
+  },
+  {
+    "id": "1b25cf4b5cc6cd56",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Stop all streams",
+    "props": [
+      {
+        "p": "payload",
+        "v": "SIGTERM",
+        "vt": "str"
+      },
+      {
+        "p": "topic",
+        "v": "",
+        "vt": "string"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "SIGTERM",
+    "payloadType": "str",
+    "x": 140,
+    "y": 320,
+    "wires": [
+      [
+        "c9b51df43119896a"
+      ]
+    ]
+  },
+  {
+    "id": "49fcb60ae7dcf7f2",
+    "type": "exec",
+    "z": "eb629b56a5f411a7",
+    "command": "ffmpeg -y -rtsp_transport tcp -i \"$CAMERA_RTSP_URL\" -frames:v 1 /tmp/node-red-person-camera4.jpg",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "false",
+    "timer": "",
+    "oldrc": false,
+    "name": "Decode RTSP stream 2",
+    "x": 470,
+    "y": 200,
+    "wires": [
+      [],
+      [],
+      [
+        "f074f50463e8dd47"
+      ]
+    ]
+  },
+  {
+    "id": "029effbd209669fc",
+    "type": "file in",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "filename": "/tmp/node-red-person-camera4.jpg",
+    "filenameType": "str",
+    "format": "",
+    "chunk": false,
+    "sendError": false,
+    "encoding": "none",
+    "allProps": false,
+    "x": 740,
+    "y": 80,
+    "wires": [
+      [
+        "332b62dfffe3d17d",
+        "9018b6abf4f591a0",
+        "eca0dd0454e9c5b3",
+        "babaa243d8a6363f",
+        "c74ac85540752e45",
+        "e38f96a2f5b9c60c"
+      ]
+    ]
+  },
+  {
+    "id": "e38f96a2f5b9c60c",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "classes",
+    "targetType": "msg",
+    "statusVal": "classes",
+    "statusType": "auto",
+    "x": 1090,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "eca0dd0454e9c5b3",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "func": "var objectDetected = msg.classes; //msg.payload[0].class.toString()\nvar message = objectDetected;\nreturn message;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1080,
+    "y": 120,
+    "wires": [
+      [
+        "6e1cdda87f099007"
+      ]
+    ]
+  },
+  {
+    "id": "6e1cdda87f099007",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1230,
+    "y": 120,
+    "wires": []
+  },
+  {
+    "id": "c74ac85540752e45",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "scoreThreshold",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1120,
+    "y": 80,
+    "wires": []
+  },
+  {
+    "id": "4b938baefcba4217",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "func": "if (msg.rangerCamera) return null;\nvar sThreshold = msg.scoreThreshold; //scoreThreshold\nif (sThreshold > 0.6)\n{\n    msg.payload = \"Person detected at back wall\";\n} \nelse\n{\n    return;\n}\n\nreturn msg;",
+    "outputs": 1,
+    "timeout": "",
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1180,
+    "y": 280,
+    "wires": [
+      [
+        "048f43a5b7f9810f",
+        "81310172c9b0da0c",
+        "a6992cbf680e69fd",
+        "13449b1a2bc22d61"
+      ]
+    ]
+  },
+  {
+    "id": "81310172c9b0da0c",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "Person detected (test only)",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "annotations.boxes",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1490,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "235157437b846bf3",
+    "type": "switch",
+    "z": "eb629b56a5f411a7",
+    "name": "Check for person (60%+)",
+    "property": "$count(annotations.boxes[class = 0 and score >= 0.6])",
+    "propertyType": "jsonata",
+    "rules": [
+      {
+        "t": "gt",
+        "v": "0",
+        "vt": "num"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 1,
+    "x": 1110,
+    "y": 200,
+    "wires": [
+      [
+        "81310172c9b0da0c",
+        "4b938baefcba4217"
+      ]
+    ]
+  },
+  {
+    "id": "048f43a5b7f9810f",
+    "type": "mqtt out",
+    "z": "eb629b56a5f411a7",
+    "name": "alert",
+    "topic": "alert",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "166d5363.db720d",
+    "x": 1530,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "a6992cbf680e69fd",
+    "type": "mqtt out",
+    "z": "eb629b56a5f411a7",
+    "name": "alert/camera4",
+    "topic": "alert/camera4",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "166d5363.db720d",
+    "x": 1520,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "13449b1a2bc22d61",
+    "type": "cast-to-client",
+    "z": "eb629b56a5f411a7",
+    "d": true,
+    "name": "",
+    "url": null,
+    "contentType": "",
+    "message": null,
+    "language": "en",
+    "ip": "",
+    "port": "",
+    "volume": null,
+    "x": 1440,
+    "y": 320,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "b86772a863db4514",
+    "type": "ml-inference",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "catalogId": "coco-yolov10n",
+    "modelSource": "url",
+    "modelPath": "https://huggingface.co/onnx-community/yolov10n/resolve/main/onnx/model.onnx",
+    "modelSha256": "REPLACE_ME",
+    "modelType": "onnx",
+    "urlAuthType": "",
+    "hfModelId": "",
+    "hfRevision": "main",
+    "mlflowRegistryUri": "",
+    "mlflowModelName": "",
+    "mlflowVersion": "latest",
+    "mlflowStage": "production",
+    "customRegistryUrl": "",
+    "customModelId": "",
+    "autoUpdate": false,
+    "updateCheckInterval": 3600,
+    "modelStage": "production",
+    "mlflowTrackingEnabled": false,
+    "mlflowTrackingUri": "",
+    "mlflowExperimentName": "node-red-ml-inference",
+    "mlflowRunName": "",
+    "mlflowLogInferenceTime": true,
+    "mlflowLogPredictions": false,
+    "mlflowLogInputStats": false,
+    "mlflowLogAnomalies": false,
+    "mlflowBatchSize": 100,
+    "inputShape": "1,3,640,640",
+    "inputProperty": "payload",
+    "outputProperty": "prediction",
+    "preprocessMode": "array",
+    "warmup": true,
+    "x": 410,
+    "y": 460,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "712d5334983173c3",
+    "type": "comment",
+    "z": "eb629b56a5f411a7",
+    "name": "feed a PNG/JPEG Buffer →",
+    "info": "Wire your image source (CM Image Source, file in, http in…) into image-preprocess.",
+    "x": 200,
+    "y": 400,
+    "wires": []
+  },
+  {
+    "id": "332b62dfffe3d17d",
+    "type": "image-preprocess",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "targetWidth": 640,
+    "targetHeight": 640,
+    "normalize": "0-1",
+    "layout": "nchw",
+    "channelOrder": "rgb",
+    "keepImage": true,
+    "x": 600,
+    "y": 380,
+    "wires": [
+      [
+        "66d7776828247376"
+      ]
+    ]
+  },
+  {
+    "id": "66d7776828247376",
+    "type": "ml-inference",
+    "z": "eb629b56a5f411a7",
+    "name": "Object detection (COCO, 80 classes, NMS-free)",
+    "catalogId": "coco-yolov10n",
+    "modelSource": "url",
+    "modelPath": "https://huggingface.co/onnx-community/yolov10n/resolve/main/onnx/model.onnx",
+    "modelSha256": "REPLACE_ME",
+    "modelType": "onnx",
+    "inputShape": "1,3,640,640",
+    "inputProperty": "payload",
+    "outputProperty": "prediction",
+    "preprocessMode": "array",
+    "warmup": false,
+    "x": 620,
+    "y": 560,
+    "wires": [
+      [
+        "d0e9efe21b97be00"
+      ]
+    ]
+  },
+  {
+    "id": "d0e9efe21b97be00",
+    "type": "vision-annotator",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "mode": "boxes",
+    "inputProperty": "prediction",
+    "shapeProperty": "mlInference.outputShape",
+    "imageProperty": "image",
+    "canvasWidth": 128,
+    "canvasHeight": 128,
+    "alpha": 0.5,
+    "boxFormat": "xyxy",
+    "scoreThreshold": 0.3,
+    "iouThreshold": 0.45,
+    "boxThickness": 2,
+    "colormap": "jet",
+    "threshold": 0.5,
+    "pointRadius": 3,
+    "kpThreshold": 0.5,
+    "classLabels": "person",
+    "editorPreview": true,
+    "previewWidth": 200,
+    "zoomWidth": 500,
+    "x": 930,
+    "y": 480,
+    "wires": [
+      [
+        "381f3abf946f7e38",
+        "26695e846b362ef4",
+        "235157437b846bf3",
+        "e4f03bb2d4ddd725",
+        "ce22a63b60bd08c7"
+      ]
+    ]
+  },
+  {
+    "id": "381f3abf946f7e38",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "active": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 1240,
+    "y": 380,
+    "wires": []
+  },
+  {
+    "id": "9018b6abf4f591a0",
+    "type": "image viewer",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "width": 160,
+    "data": "payload",
+    "dataType": "msg",
+    "active": false,
+    "x": 850,
+    "y": 240,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "26695e846b362ef4",
+    "type": "image viewer",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "width": 160,
+    "data": "payload",
+    "dataType": "msg",
+    "active": false,
+    "x": 1250,
+    "y": 480,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "f074f50463e8dd47",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Read JPEG after successful capture",
+    "func": "if (msg.payload?.code === 0) return msg;\nnode.warn(\"Camera capture failed. Check the RTSP URL and access to the camera.\");\nreturn null;",
+    "outputs": 1,
+    "x": 475,
+    "y": 130,
+    "wires": [
+      [
+        "029effbd209669fc"
+      ]
+    ]
+  },
+  {
+    "id": "babaa243d8a6363f",
+    "type": "debug",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "active": false,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "true",
+    "targetType": "full",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 850,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "8047120623877574",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Capture Ranger 2 (.132)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "rangerCamera",
+        "v": "Ranger 2 (.132)",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 640,
+    "wires": [
+      [
+        "4878be2f88342079"
+      ]
+    ]
+  },
+  {
+    "id": "4878be2f88342079",
+    "type": "exec",
+    "z": "eb629b56a5f411a7",
+    "command": "/usr/bin/ffmpeg -nostdin -loglevel error -y -rtsp_transport tcp -i \"$RANGER_132_RTSP_URL\" -frames:v 1 \"$HOME/.node-red/camera-snapshots/ranger-132.jpg\"",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "false",
+    "timer": "15",
+    "oldrc": false,
+    "name": "Decode Ranger 2 (.132)",
+    "x": 170,
+    "y": 700,
+    "wires": [
+      [],
+      [],
+      [
+        "123503942ffb224c"
+      ]
+    ]
+  },
+  {
+    "id": "123503942ffb224c",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Check Ranger 2 (.132) capture",
+    "func": "if (msg.payload?.code === 0) return msg;\nnode.warn(\"Snapshot failed for \"+msg.rangerCamera);\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 450,
+    "y": 660,
+    "wires": [
+      [
+        "e8655c8c09591072"
+      ]
+    ]
+  },
+  {
+    "id": "e8655c8c09591072",
+    "type": "file in",
+    "z": "eb629b56a5f411a7",
+    "name": "Read Ranger 2 (.132) JPEG",
+    "filename": "/home/anton/.node-red/camera-snapshots/ranger-132.jpg",
+    "filenameType": "str",
+    "format": "",
+    "chunk": false,
+    "sendError": true,
+    "encoding": "none",
+    "x": 540,
+    "y": 720,
+    "wires": [
+      [
+        "332b62dfffe3d17d",
+        "32e97104f419bd3f"
+      ]
+    ]
+  },
+  {
+    "id": "e5e0fc22de4efb5c",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Capture Ranger 2 (.201)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "rangerCamera",
+        "v": "Ranger 2 (.201)",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 190,
+    "y": 800,
+    "wires": [
+      [
+        "6e906654e2a34fa6"
+      ]
+    ]
+  },
+  {
+    "id": "6e906654e2a34fa6",
+    "type": "exec",
+    "z": "eb629b56a5f411a7",
+    "command": "/usr/bin/ffmpeg -nostdin -loglevel error -y -rtsp_transport tcp -i \"$RANGER_201_RTSP_URL\" -frames:v 1 \"$HOME/.node-red/camera-snapshots/ranger-201.jpg\"",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "false",
+    "timer": "15",
+    "oldrc": false,
+    "name": "Decode Ranger 2 (.201)",
+    "x": 430,
+    "y": 980,
+    "wires": [
+      [],
+      [],
+      [
+        "981cc4101a02c7fe"
+      ]
+    ]
+  },
+  {
+    "id": "981cc4101a02c7fe",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Check Ranger 2 (.201) capture",
+    "func": "if (msg.payload?.code === 0) return msg;\nnode.warn(\"Snapshot failed for \"+msg.rangerCamera);\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 550,
+    "y": 1040,
+    "wires": [
+      [
+        "23cfaf6b4d1b1fd7"
+      ]
+    ]
+  },
+  {
+    "id": "23cfaf6b4d1b1fd7",
+    "type": "file in",
+    "z": "eb629b56a5f411a7",
+    "name": "Read Ranger 2 (.201) JPEG",
+    "filename": "/home/anton/.node-red/camera-snapshots/ranger-201.jpg",
+    "filenameType": "str",
+    "format": "",
+    "chunk": false,
+    "sendError": true,
+    "encoding": "none",
+    "x": 740,
+    "y": 960,
+    "wires": [
+      [
+        "332b62dfffe3d17d",
+        "fc7947b8c58fedb3"
+      ]
+    ]
+  },
+  {
+    "id": "fc7947b8c58fedb3",
+    "type": "image viewer",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "width": 160,
+    "data": "payload",
+    "dataType": "msg",
+    "active": false,
+    "x": 1190,
+    "y": 1020,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "32e97104f419bd3f",
+    "type": "image viewer",
+    "z": "eb629b56a5f411a7",
+    "name": "",
+    "width": 160,
+    "data": "payload",
+    "dataType": "msg",
+    "active": false,
+    "x": 1250,
+    "y": 820,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "43850dcf05f5f9d8",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Start Ranger 2 live (.132)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "rangerCamera",
+        "v": "Ranger 2 (.132)",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 3,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 850,
+    "wires": [
+      [
+        "87d02135242ecf1f"
+      ]
+    ]
+  },
+  {
+    "id": "5bbb89e1d92f1a58",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Stop Ranger .132 live",
+    "props": [
+      {
+        "p": "kill",
+        "v": "SIGTERM",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 960,
+    "wires": [
+      [
+        "87d02135242ecf1f"
+      ]
+    ]
+  },
+  {
+    "id": "87d02135242ecf1f",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Control Ranger .132 stream",
+    "func": "if (msg.streamExited) { context.set(\"running\", false); return null; }\nif (msg.kill) return msg;\nif (context.get(\"running\")) return null;\ncontext.set(\"running\", true);\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 320,
+    "y": 900,
+    "wires": [
+      [
+        "6075be9dde55e8f9"
+      ]
+    ]
+  },
+  {
+    "id": "6075be9dde55e8f9",
+    "type": "exec",
+    "z": "eb629b56a5f411a7",
+    "command": "/usr/bin/python3 \"/home/anton/.node-red/ranger_stream.py\" RANGER_132_RTSP_URL",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "true",
+    "timer": "",
+    "oldrc": false,
+    "name": "RTSP 1 fps Ranger 2 (.132)",
+    "x": 540,
+    "y": 780,
+    "wires": [
+      [
+        "74018b58789e5aaf"
+      ],
+      [
+        "56d4b34740ca4038"
+      ],
+      [
+        "088ed1461ac1548d"
+      ]
+    ]
+  },
+  {
+    "id": "74018b58789e5aaf",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Decode JPEG frames .132",
+    "func": "const lines = ((context.get(\"pending\") || \"\") + msg.payload.toString()).split(\"\\n\");\nconst pending = lines.pop();\ncontext.set(\"pending\", pending.length <= 2800000 ? pending : \"\");\nfor (const line of lines) {\n    if (!line || line.length > 2800000) continue;\n    const jpeg = Buffer.from(line, \"base64\");\n    if (jpeg[0] === 255 && jpeg[1] === 216 && jpeg.at(-2) === 255 && jpeg.at(-1) === 217) {\n        node.send({...msg, payload: jpeg, rangerLive: true});\n    }\n}\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 940,
+    "y": 820,
+    "wires": [
+      [
+        "332b62dfffe3d17d",
+        "32e97104f419bd3f"
+      ]
+    ]
+  },
+  {
+    "id": "56d4b34740ca4038",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Ranger .132 reconnect status",
+    "func": "if (typeof msg.payload === \"string\") node.warn(msg.payload.trim());\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 950,
+    "y": 880,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "088ed1461ac1548d",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Mark Ranger .132 stopped",
+    "func": "msg.streamExited = true;\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 660,
+    "y": 900,
+    "wires": [
+      [
+        "87d02135242ecf1f"
+      ]
+    ]
+  },
+  {
+    "id": "479e4f7733fa2a73",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Start Ranger 2 live (.201)",
+    "props": [
+      {
+        "p": "payload"
+      },
+      {
+        "p": "rangerCamera",
+        "v": "Ranger 2 (.201)",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": true,
+    "onceDelay": 5,
+    "payload": "",
+    "payloadType": "date",
+    "x": 150,
+    "y": 1020,
+    "wires": [
+      [
+        "e7037290c7e39c87"
+      ]
+    ]
+  },
+  {
+    "id": "bc3e9b4013413a61",
+    "type": "inject",
+    "z": "eb629b56a5f411a7",
+    "name": "Stop Ranger .201 live",
+    "props": [
+      {
+        "p": "kill",
+        "v": "SIGTERM",
+        "vt": "str"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 1200,
+    "wires": [
+      [
+        "e7037290c7e39c87"
+      ]
+    ]
+  },
+  {
+    "id": "e7037290c7e39c87",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Control Ranger .201 stream",
+    "func": "if (msg.streamExited) { context.set(\"running\", false); return null; }\nif (msg.kill) return msg;\nif (context.get(\"running\")) return null;\ncontext.set(\"running\", true);\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 260,
+    "y": 1080,
+    "wires": [
+      [
+        "808355443232c692"
+      ]
+    ]
+  },
+  {
+    "id": "808355443232c692",
+    "type": "exec",
+    "z": "eb629b56a5f411a7",
+    "command": "/usr/bin/python3 \"/home/anton/.node-red/ranger_stream.py\" RANGER_201_RTSP_URL",
+    "addpay": false,
+    "append": "",
+    "useSpawn": "true",
+    "timer": "",
+    "oldrc": false,
+    "name": "RTSP 1 fps Ranger 2 (.201)",
+    "x": 560,
+    "y": 1140,
+    "wires": [
+      [
+        "9d2fdf046720fcc9"
+      ],
+      [
+        "bf154eea28a1bf5b"
+      ],
+      [
+        "62e0585bbe30f6b3"
+      ]
+    ]
+  },
+  {
+    "id": "9d2fdf046720fcc9",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Decode JPEG frames .201",
+    "func": "const lines = ((context.get(\"pending\") || \"\") + msg.payload.toString()).split(\"\\n\");\nconst pending = lines.pop();\ncontext.set(\"pending\", pending.length <= 2800000 ? pending : \"\");\nfor (const line of lines) {\n    if (!line || line.length > 2800000) continue;\n    const jpeg = Buffer.from(line, \"base64\");\n    if (jpeg[0] === 255 && jpeg[1] === 216 && jpeg.at(-2) === 255 && jpeg.at(-1) === 217) {\n        node.send({...msg, payload: jpeg, rangerLive: true});\n    }\n}\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 1020,
+    "wires": [
+      [
+        "332b62dfffe3d17d",
+        "fc7947b8c58fedb3"
+      ]
+    ]
+  },
+  {
+    "id": "bf154eea28a1bf5b",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Ranger .201 reconnect status",
+    "func": "if (typeof msg.payload === \"string\") node.warn(msg.payload.trim());\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 910,
+    "y": 1080,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "62e0585bbe30f6b3",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Mark Ranger .201 stopped",
+    "func": "msg.streamExited = true;\nreturn msg;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 560,
+    "y": 1240,
+    "wires": [
+      [
+        "e7037290c7e39c87"
+      ]
+    ]
+  },
+  {
+    "id": "e4f03bb2d4ddd725",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Ranger analyzed frame rate",
+    "func": "if (!msg.rangerLive || !msg.rangerCamera) return null;\nconst now = Date.now();\nconst label = msg.rangerCamera;\nconst key = label.replace(/[^a-zA-Z0-9]/g, \"_\");\nconst window = context.get(key) || {first: now, frames: 0};\nwindow.frames++;\nif (window.frames === 10) {\n    const fps = (window.frames - 1) * 1000 / Math.max(now - window.first, 1);\n    const text = label + \" analyzed 10 frames at \" + fps.toFixed(2) + \" fps\";\n    node.status({fill:\"green\",shape:\"dot\",text});\n    if (!context.get(key + \"_reported\")) {\n        node.log(text);\n        context.set(key + \"_reported\", true);\n    }\n    context.set(key, null);\n} else {\n    context.set(key, window);\n}\nreturn null;",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 1260,
+    "y": 720,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "3cc047532bd9e029",
+    "type": "link out",
+    "z": "eb629b56a5f411a7",
+    "name": "Send boxed photo to Telegram",
+    "mode": "link",
+    "links": [
+      "a8c1bffbfe826478"
+    ],
+    "x": 1280,
+    "y": 1100,
+    "wires": []
+  },
+  {
+    "id": "2d05bdb3109bfb42",
+    "type": "mqtt out",
+    "z": "eb629b56a5f411a7",
+    "name": "Publish Ranger voice alert",
+    "topic": "home/security/ranger/speaker",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "166d5363.db720d",
+    "x": 1290,
+    "y": 1140,
+    "wires": []
+  },
+  {
+    "id": "08125bed31f398fb",
+    "type": "mqtt in",
+    "z": "eb629b56a5f411a7",
+    "name": "Ranger voice alerts",
+    "topic": "home/security/ranger/speaker",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "166d5363.db720d",
+    "nl": false,
+    "rap": true,
+    "rh": 2,
+    "inputs": 0,
+    "x": 170,
+    "y": 1210,
+    "wires": [
+      [
+        "fcd8ebd381991d30"
+      ]
+    ]
+  },
+  {
+    "id": "f6be27ebba411de5",
+    "type": "cast-to-client",
+    "z": "eb629b56a5f411a7",
+    "name": "Announce on Living Room speaker",
+    "url": "",
+    "contentType": "",
+    "message": "",
+    "language": "en",
+    "ip": "192.168.10.195",
+    "port": "8009",
+    "volume": "80",
+    "x": 690,
+    "y": 1210,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "ce22a63b60bd08c7",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Armed Ranger person alert",
+    "func": "const camera = msg.rangerCamera;\nif (![\"Ranger 2 (.132)\", \"Ranger 2 (.201)\"].includes(camera)) return null;\nconst key = camera.endsWith(\".132)\") ? \"last_132\" : \"last_201\";\nif (global.get(\"Alarm_status\") !== true) {\n    context.set(key, null);\n    return null;\n}\nif (!msg.annotations?.boxes?.some(box => box.class === 0 && box.score >= 0.6)) return null;\nif (!Buffer.isBuffer(msg.payload) || msg.payload.length === 0) return null;\nconst now = Date.now();\nconst last = context.get(key);\ncontext.set(key, now);\nif (last && now - last < 15000) return null;\n\nconst eventId = msg._msgid;\nflow.set(key + \"_speaker\", {eventId, time: now});\nreturn [\n    {payload: {chatId: 528899090, type: \"photo\", content: msg.payload,\n        options: {caption: \"Person detected on \" + camera},\n        fileOptions: {filename: \"ranger-person.png\", contentType: \"image/png\"}}},\n    {payload: {camera, eventId}}\n];",
+    "outputs": 2,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 960,
+    "y": 1140,
+    "wires": [
+      [
+        "3cc047532bd9e029"
+      ],
+      [
+        "2d05bdb3109bfb42"
+      ]
+    ]
+  },
+  {
+    "id": "fcd8ebd381991d30",
+    "type": "function",
+    "z": "eb629b56a5f411a7",
+    "name": "Speak recent armed camera event",
+    "func": "const camera = msg.payload?.camera;\nif (msg.retain || global.get(\"Alarm_status\") !== true) return null;\nif (![\"Ranger 2 (.132)\", \"Ranger 2 (.201)\"].includes(camera)) return null;\nconst key = camera.endsWith(\".132)\") ? \"last_132_speaker\" : \"last_201_speaker\";\nconst pending = flow.get(key);\nif (!pending || pending.eventId !== msg.payload.eventId || Date.now() - pending.time > 10000) return null;\nflow.set(key, null);\nreturn {payload: \"Security alert. A person was detected on Ranger camera \" +\n    (camera.endsWith(\".132)\") ? \"one.\" : \"two.\")};",
+    "outputs": 1,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 445,
+    "y": 1210,
+    "wires": [
+      [
+        "f6be27ebba411de5"
+      ]
+    ]
+  },
+  {
+    "id": "b1488116382a2944",
+    "type": "debug",
+    "z": "57f1f55cc74c6937",
+    "name": "ONVIF results",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 810,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "4a44228ce4a16b09",
+    "type": "function",
+    "z": "57f1f55cc74c6937",
+    "name": "Hide credentials in URI",
+    "func": "const uri = msg.payload?.uri ?? msg.payload?.Uri ?? (typeof msg.payload === \"string\" ? msg.payload : null);\nif (typeof uri !== \"string\") {\n    node.warn(\"ONVIF response did not include a URI.\");\n    return null;\n}\nmsg.payload = uri.replace(/(\\w+:\\/\\/)[^/?#]*@/, \"$1\").split(/[?#]/, 1)[0];\nreturn msg;",
+    "outputs": 1,
+    "x": 590,
+    "y": 150,
+    "wires": [
+      [
+        "b1488116382a2944"
+      ]
+    ]
+  },
+  {
+    "id": "9aaf83530f5a8696",
+    "type": "inject",
+    "z": "57f1f55cc74c6937",
+    "name": "List camera profiles",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 70,
+    "wires": [
+      [
+        "3330b73a181ceca8"
+      ]
+    ]
+  },
+  {
+    "id": "3330b73a181ceca8",
+    "type": "onvif-media-profile",
+    "z": "57f1f55cc74c6937",
+    "name": "List camera profiles",
+    "deviceConfig": "6d7920e30b9d9242",
+    "action": "getProfiles",
+    "profileToken": "",
+    "profileName": "",
+    "x": 370,
+    "y": 70,
+    "wires": [
+      [
+        "b1488116382a2944"
+      ]
+    ]
+  },
+  {
+    "id": "524d711ab2cc8f38",
+    "type": "inject",
+    "z": "57f1f55cc74c6937",
+    "name": "Get stream URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 130,
+    "wires": [
+      [
+        "ca080173b02e87ad"
+      ]
+    ]
+  },
+  {
+    "id": "ca080173b02e87ad",
+    "type": "onvif-media-stream",
+    "z": "57f1f55cc74c6937",
+    "name": "Get stream URI",
+    "deviceConfig": "6d7920e30b9d9242",
+    "action": "getStreamUri",
+    "profileName": "",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 130,
+    "wires": [
+      [
+        "4a44228ce4a16b09"
+      ]
+    ]
+  },
+  {
+    "id": "604d4a21ae9b83b8",
+    "type": "inject",
+    "z": "57f1f55cc74c6937",
+    "name": "Get snapshot URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 190,
+    "wires": [
+      [
+        "0a4a495bd82d5b8e"
+      ]
+    ]
+  },
+  {
+    "id": "0a4a495bd82d5b8e",
+    "type": "onvif-media-stream",
+    "z": "57f1f55cc74c6937",
+    "name": "Get snapshot URI",
+    "deviceConfig": "6d7920e30b9d9242",
+    "action": "getSnapshotUri",
+    "profileName": "",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 190,
+    "wires": [
+      [
+        "4a44228ce4a16b09"
+      ]
+    ]
+  },
+  {
+    "id": "094fa29006c61b8c",
+    "type": "debug",
+    "z": "d3c2f4f7a36653ad",
+    "name": "ONVIF results",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 810,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "131c34d474675a0b",
+    "type": "function",
+    "z": "d3c2f4f7a36653ad",
+    "name": "Hide credentials in URI",
+    "func": "const uri = msg.payload?.uri ?? msg.payload?.Uri ?? (typeof msg.payload === \"string\" ? msg.payload : null);\nif (typeof uri !== \"string\") {\n    node.warn(\"ONVIF response did not include a URI.\");\n    return null;\n}\nmsg.payload = uri.replace(/(\\w+:\\/\\/)[^/?#]*@/, \"$1\").split(/[?#]/, 1)[0];\nreturn msg;",
+    "outputs": 1,
+    "x": 590,
+    "y": 150,
+    "wires": [
+      [
+        "094fa29006c61b8c"
+      ]
+    ]
+  },
+  {
+    "id": "f2a5a70e0531f150",
+    "type": "inject",
+    "z": "d3c2f4f7a36653ad",
+    "name": "List camera profiles",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 70,
+    "wires": [
+      [
+        "7d6d5baac09b7526"
+      ]
+    ]
+  },
+  {
+    "id": "7d6d5baac09b7526",
+    "type": "onvif-media-profile",
+    "z": "d3c2f4f7a36653ad",
+    "name": "List camera profiles",
+    "deviceConfig": "654355060f6b5a8a",
+    "action": "getProfiles",
+    "profileToken": "",
+    "profileName": "",
+    "x": 370,
+    "y": 70,
+    "wires": [
+      [
+        "094fa29006c61b8c"
+      ]
+    ]
+  },
+  {
+    "id": "4c2dff3c182b9457",
+    "type": "inject",
+    "z": "d3c2f4f7a36653ad",
+    "name": "Get stream URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 130,
+    "wires": [
+      [
+        "bfd2e0698cf1028e"
+      ]
+    ]
+  },
+  {
+    "id": "bfd2e0698cf1028e",
+    "type": "onvif-media-stream",
+    "z": "d3c2f4f7a36653ad",
+    "name": "Get stream URI",
+    "deviceConfig": "654355060f6b5a8a",
+    "action": "getStreamUri",
+    "profileName": "minorStream",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 130,
+    "wires": [
+      [
+        "131c34d474675a0b"
+      ]
+    ]
+  },
+  {
+    "id": "48623ffffa22dc60",
+    "type": "inject",
+    "z": "d3c2f4f7a36653ad",
+    "name": "Get snapshot URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 190,
+    "wires": [
+      [
+        "440bafe617c373bf"
+      ]
+    ]
+  },
+  {
+    "id": "440bafe617c373bf",
+    "type": "onvif-media-stream",
+    "z": "d3c2f4f7a36653ad",
+    "name": "Get snapshot URI",
+    "deviceConfig": "654355060f6b5a8a",
+    "action": "getSnapshotUri",
+    "profileName": "jpegStream",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 190,
+    "wires": [
+      [
+        "131c34d474675a0b"
+      ]
+    ]
+  },
+  {
+    "id": "1d571ccaf74a8027",
+    "type": "debug",
+    "z": "98bd4f78c492444f",
+    "name": "ONVIF results",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "x": 810,
+    "y": 130,
+    "wires": []
+  },
+  {
+    "id": "4ad7187c30e2acf5",
+    "type": "function",
+    "z": "98bd4f78c492444f",
+    "name": "Hide credentials in URI",
+    "func": "const uri = msg.payload?.uri ?? msg.payload?.Uri ?? (typeof msg.payload === \"string\" ? msg.payload : null);\nif (typeof uri !== \"string\") {\n    node.warn(\"ONVIF response did not include a URI.\");\n    return null;\n}\nmsg.payload = uri.replace(/(\\w+:\\/\\/)[^/?#]*@/, \"$1\").split(/[?#]/, 1)[0];\nreturn msg;",
+    "outputs": 1,
+    "x": 590,
+    "y": 150,
+    "wires": [
+      [
+        "1d571ccaf74a8027"
+      ]
+    ]
+  },
+  {
+    "id": "19dbfd3ad413cb8f",
+    "type": "inject",
+    "z": "98bd4f78c492444f",
+    "name": "List camera profiles",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 70,
+    "wires": [
+      [
+        "c2f3da6cf454f11c"
+      ]
+    ]
+  },
+  {
+    "id": "c2f3da6cf454f11c",
+    "type": "onvif-media-profile",
+    "z": "98bd4f78c492444f",
+    "name": "List camera profiles",
+    "deviceConfig": "8e25b12199896f09",
+    "action": "getProfiles",
+    "profileToken": "",
+    "profileName": "",
+    "x": 370,
+    "y": 70,
+    "wires": [
+      [
+        "1d571ccaf74a8027"
+      ]
+    ]
+  },
+  {
+    "id": "6a7ae785005434ea",
+    "type": "inject",
+    "z": "98bd4f78c492444f",
+    "name": "Get stream URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 130,
+    "wires": [
+      [
+        "ac67245129f62893"
+      ]
+    ]
+  },
+  {
+    "id": "ac67245129f62893",
+    "type": "onvif-media-stream",
+    "z": "98bd4f78c492444f",
+    "name": "Get stream URI",
+    "deviceConfig": "8e25b12199896f09",
+    "action": "getStreamUri",
+    "profileName": "",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 130,
+    "wires": [
+      [
+        "4ad7187c30e2acf5"
+      ]
+    ]
+  },
+  {
+    "id": "ba51958a41e0acc9",
+    "type": "inject",
+    "z": "98bd4f78c492444f",
+    "name": "Get snapshot URI",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "payload": "",
+    "payloadType": "date",
+    "x": 155,
+    "y": 190,
+    "wires": [
+      [
+        "53e4e3f742c5d1b9"
+      ]
+    ]
+  },
+  {
+    "id": "53e4e3f742c5d1b9",
+    "type": "onvif-media-stream",
+    "z": "98bd4f78c492444f",
+    "name": "Get snapshot URI",
+    "deviceConfig": "8e25b12199896f09",
+    "action": "getSnapshotUri",
+    "profileName": "",
+    "protocol": "RTSP",
+    "stream": "RTP-Unicast",
+    "x": 370,
+    "y": 190,
+    "wires": [
+      [
+        "4ad7187c30e2acf5"
+      ]
+    ]
+  },
+  {
+    "id": "e8c586eac415ebfa",
+    "type": "link out",
+    "z": "fde0a4db138ad787",
+    "name": "Occupancy voice alert",
+    "mode": "link",
+    "links": [
+      "9cb58232a77308cf"
+    ],
+    "x": 700,
+    "y": 1990,
+    "wires": []
+  },
+  {
+    "id": "9cb58232a77308cf",
+    "type": "link in",
+    "z": "eb629b56a5f411a7",
+    "name": "Occupancy voice alert",
+    "links": [
+      "e8c586eac415ebfa"
+    ],
+    "x": 520,
+    "y": 1260,
+    "wires": [
+      [
+        "f6be27ebba411de5"
+      ]
+    ]
+  }
+]

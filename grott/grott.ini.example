@@ -1,0 +1,19 @@
+[Generic]
+invtype = spf
+mode = proxy
+ip = 192.168.10.120
+port = 5279
+verbose = False
+sendbuf = False
+
+[Growatt]
+ip = server.pvbutler.com
+port = 5279
+
+[MQTT]
+ip = Iot.giga.co.za
+port = 1883
+topic = home/solar/pvbutler
+auth = True
+user = REPLACE_ME
+password = REPLACE_ME

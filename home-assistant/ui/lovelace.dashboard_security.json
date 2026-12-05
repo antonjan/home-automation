@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "minor_version": 1,
+  "key": "lovelace.dashboard_security",
+  "data": {
+    "config": {
+      "views": [
+        {
+          "type": "sections",
+          "sections": [
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "cards": [
+                {
+                  "type": "heading",
+                  "heading": "New section"
+                }
+              ]
+            },
+            {
+              "strategy": {
+                "type": "device",
+                "device_id": "4a0229794f7d2ff8d7aa007348857036",
+                "categories": [
+                  "control",
+                  "sensor"
+                ],
+                "display": "tiles",
+                "heading": "device"
+              }
+            },
+            {
+              "strategy": {
+                "type": "device",
+                "device_id": "324b419cfa7ea26f3d5c9e0a38942edd",
+                "categories": [
+                  "control",
+                  "sensor",
+                  "event"
+                ],
+                "display": "tiles",
+                "heading": "device"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

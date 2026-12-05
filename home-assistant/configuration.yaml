@@ -1,0 +1,52 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+template:
+  - sensor:
+      - name: Efergy Apparent Power (Live Voltage)
+        default_entity_id: sensor.efergy_apparent_power_live
+        unique_id: efergy_50785_apparent_power_live_voltage
+        device_class: apparent_power
+        state_class: measurement
+        unit_of_measurement: VA
+        availability: >-
+          {{ is_number(states('sensor.efergy_current'))
+             and states('sensor.tasmota_energy_voltage_3') | float(0) > 0 }}
+        state: >-
+          {% set current = states('sensor.efergy_current') | float(none) %}
+          {% set voltage = states('sensor.tasmota_energy_voltage_3') | float(none) %}
+          {{ (current * voltage) | round(1) if current is not none and voltage is not none and voltage > 0 else none }}
+      - name: Utility Power Estimate
+        default_entity_id: sensor.utility_power_estimate
+        unique_id: utility_power_estimate
+        device_class: power
+        state_class: measurement
+        unit_of_measurement: W
+        availability: "{{ is_number(states('sensor.efergy_apparent_power_live')) }}"
+        state: >-
+          {% set apparent_power = states('sensor.efergy_apparent_power_live') | float(none) %}
+          {{ (apparent_power * 0.9) | round(1) if apparent_power is not none else none }}
+
+sensor:
+  - platform: integration
+    source: sensor.utility_power_estimate
+    name: Utility Grid Energy Estimate
+    unique_id: utility_grid_energy_estimate
+    unit_prefix: k
+    unit_time: h
+    method: left
+    round: 4
+    max_sub_interval:
+      minutes: 1
+
+mqtt:
+  sensor: !include pvbutler_sensors.yaml

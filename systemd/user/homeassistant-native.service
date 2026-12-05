@@ -1,0 +1,12 @@
+[Unit]
+Description=Home Assistant (native)
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.local/share/homeassistant-native
+ExecStart=%h/.local/share/homeassistant-native/2026.12.0/bin/hass --config %h/.local/share/homeassistant-native/config
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target
